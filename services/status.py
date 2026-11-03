@@ -4,7 +4,7 @@ import os
 import resource
 import threading
 import time
-from typing import Optional, Any
+from typing import Any, Callable, Optional
 
 from establishment.misc.ifconfig import get_default_network_interface
 from establishment.misc.threading_helper import ThreadHandler
@@ -12,6 +12,15 @@ from establishment.funnel.encoder import StreamJSONEncoder
 from establishment.funnel.redis_stream import RedisStreamPublisher, RetryRedis, get_default_redis_connection_pool
 
 LIVE_STATUS_TIMEOUT_SECONDS = 60
+
+
+def default_machine_id() -> Optional[int]:
+    from django.conf import settings
+
+    if hasattr(settings, "MOCK_MACHINE_ID"):
+        return settings.MOCK_MACHINE_ID
+
+    return 1
 
 
 class ServiceStatus(object):
@@ -29,6 +38,7 @@ class ServiceStatus(object):
     init_time: Optional[float] = None
     machine_id: Optional[int] = None
     background_thread_handler: Optional[ThreadHandler] = None
+    get_machine_id: Callable[[], Optional[int]] = default_machine_id  # You probably want to overwrite this
 
     @classmethod
     def init(cls, name: str, update_interval: float = 2.0):
@@ -63,16 +73,6 @@ class ServiceStatus(object):
         cls.status_stream = RedisStreamPublisher("service_status", persistence=False)
 
         cls.background_thread_handler = ThreadHandler("service_status_update", cls.background_thread)
-
-    # You probably want to monkey patch this method
-    @classmethod
-    def get_machine_id(cls):
-        from django.conf import settings
-
-        if hasattr(settings, "MOCK_MACHINE_ID"):
-            return settings.MOCK_MACHINE_ID
-
-        return 1
 
     @classmethod
     def update_status(cls, status_values):

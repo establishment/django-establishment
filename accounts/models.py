@@ -61,7 +61,7 @@ class UnverifiedEmail(StreamObjectMixin):
             UnverifiedEmail.objects.filter(email__iexact=self.email).delete()
             return verified_email
 
-    def key_expired(self):
+    def key_expired(self) -> bool:
         expiration_date = self.sent + datetime.timedelta(days=settings.EMAIL_CONFIRMATION_EXPIRE_DAYS)
         return expiration_date <= timezone.now()
 
@@ -251,7 +251,7 @@ class AbstractStreamObjectUser(AbstractBaseUser, SuperuserPermissionsMixin, Stre
     def email_user(self, subject: str, message: str, from_email: Optional[str] = None, **kwargs: Any) -> None:
         send_template_mail(subject, message, from_email, [self.email], **kwargs)
 
-    def to_json(self):
+    def to_json(self) -> dict[str, Any]:
         result = {
             "id": self.id,
             "email": self.email,

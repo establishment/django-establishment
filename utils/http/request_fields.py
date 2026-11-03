@@ -3,7 +3,7 @@ from __future__ import annotations
 from functools import cached_property
 from typing import TypeVar, Generic, Any, Optional, Iterable, Callable
 
-from django.core.exceptions import FieldDoesNotExist
+from django.core.exceptions import FieldDoesNotExist, ValidationError as DjangoValidationError
 from django.db.models import Field, Model, Q, QuerySet
 from pydantic import GetCoreSchemaHandler, GetJsonSchemaHandler
 from pydantic.json_schema import JsonSchemaValue
@@ -109,8 +109,14 @@ class ObjectId(Generic[DjangoModelT], str):
         if input_value is None:
             return None
         if not isinstance(input_value, (str, int)):
-            raise TypeError("Invalid value type. Valid types are int and string.")
-        return cls(input_value)
+            raise ValueError("Invalid value type. Valid types are int and string.")
+        object_id = cls(input_value)
+        # What the primary key can't hold would otherwise be a server error in whichever query first reads it
+        try:
+            cls.model_class._meta.pk.to_python(object_id)
+        except DjangoValidationError:
+            raise ValueError("Not a valid id")
+        return object_id
 
     def set_request(self, request: BaseRequest, field_name: str):
         self.request = request

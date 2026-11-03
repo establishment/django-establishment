@@ -235,7 +235,7 @@ class PrivateChat(StreamObjectMixin):
     def get_stream_name(self):
         return self.get_user_streams()
 
-    def get_user_streams(self):
+    def get_user_streams(self) -> list[str]:
         stream_names = ["user-" + str(self.user1_id) + "-events"]
         if self.user1_id != self.user2_id:
             stream_names.append("user-" + str(self.user2_id) + "-events")
@@ -421,7 +421,7 @@ class Commentable(StreamObjectMixin):
     def get_discussion_name(self):
         return "Discussion for " + str(self)
 
-    def get_discussion_last_activity(self):
+    def get_discussion_last_activity(self) -> datetime:
         if not self.discussion:
             return datetime.fromtimestamp(0)
         return self.discussion.message_thread.last_activity
