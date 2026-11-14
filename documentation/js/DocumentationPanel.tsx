@@ -2,13 +2,13 @@ import {UI, type ElementOptions, type NodeAttributes} from "../../../stemjs/ui/U
 import {type StoreId} from "../../../stemjs/state/State";
 import {Orientation} from "../../../stemjs/ui/Constants";
 import {Router} from "../../../stemjs/ui/Router";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
 import {Dispatcher} from "../../../stemjs/base/Dispatcher";
 
 import {ArticleSwitcher} from "../../content/js/ArticleRenderer";
 import {DocumentationEntry} from "./state/DocumentationStore";
 import {SimpleDocumentationNavElement} from "./DocumentationNavElement";
 import {DocumentationStyle} from "./DocumentationStyle";
+import {registerStyle} from "stemjs/ui/Style";
 
 export interface DocumentationPanelOptions {
     documentationEntryId?: StoreId;

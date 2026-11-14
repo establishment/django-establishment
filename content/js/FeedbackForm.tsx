@@ -1,8 +1,7 @@
 import {Ajax} from "../../../stemjs/base/Ajax";
 import {UI, type ElementOptions, type NodeAttributes} from "../../../stemjs/ui/UIBase";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
 import {styleRule} from "../../../stemjs/decorators/Style";
-import {StyleSheet} from "../../../stemjs/ui/Style";
+import {registerStyle, StyleSheet} from "../../../stemjs/ui/Style";
 import {Form} from "../../../stemjs/ui/form/Form";
 import {Input, EmailInput, TextArea, SubmitInput} from "../../../stemjs/ui/input/Input";
 import {enhance} from "../../../stemjs/ui/Color";

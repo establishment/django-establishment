@@ -5,7 +5,6 @@ import {Link} from "../../../stemjs/ui/primitives/Link";
 import {TextInput} from "../../../stemjs/ui/input/Input";
 import {Button} from "../../../stemjs/ui/button/Button";
 import {VolatileFloatingWindow} from "../../../stemjs/ui/modal/FloatingWindow";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
 import {Ajax} from "../../../stemjs/base/Ajax";
 import {StemDate} from "../../../stemjs/time/Date";
 import {FAIcon} from "../../../stemjs/ui/FontAwesome";
@@ -17,6 +16,7 @@ import {PrivateChat} from "./state/ChatStore";
 import {type MessageInstance} from "./state/MessageThreadStore";
 import {UserHandle} from "../../../csaaccounts/js/UserHandle";
 import {type StoreId} from "../../../stemjs/state/State";
+import {registerStyle} from "stemjs/ui/Style";
 
 
 const formatMiniMessageLastTime = (timeStamp: StemDate) => {

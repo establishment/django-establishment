@@ -6,7 +6,6 @@ import {TextArea} from "../../../stemjs/ui/input/Input";
 import {Button} from "../../../stemjs/ui/button/Button";
 import {ButtonGroup} from "../../../stemjs/ui/button/ButtonGroup";
 import {InfiniteScrollable} from "../../../stemjs/ui/misc/Scrollable";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
 import {Level, Size} from "../../../stemjs/ui/Constants";
 import {Ajax} from "../../../stemjs/base/Ajax";
 import {Pluginable} from "../../../stemjs/base/Plugin";
@@ -24,6 +23,7 @@ import {ChatMarkupRenderer} from "./ChatMarkupRenderer";
 import {CommentVotingWidgetWithThumbs} from "./VotingWidget";
 import {LoginModal} from "../../accounts/js/LoginModal";
 import {ChatStyle} from "./ChatStyle";
+import {registerStyle} from "stemjs/ui/Style";
 
 ButtonStyle.getInstance().ensureFirstUpdate();
 InputStyle.getInstance().ensureFirstUpdate();

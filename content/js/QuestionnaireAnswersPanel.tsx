@@ -2,7 +2,7 @@ import {UI, type ElementOptions, type ExtendedOptions, type UIElement, type Node
 import {TabArea} from "../../../stemjs/ui/tabs/TabArea";
 import {CardPanel} from "../../../stemjs/ui/CardPanel";
 import {Switcher} from "../../../stemjs/ui/Switcher";
-import {Theme, registerStyle} from "../../../stemjs/ui/style/Theme";
+import {Theme} from "../../../stemjs/ui/style/Theme";
 import {styleRule} from "../../../stemjs/decorators/Style";
 import {Level} from "../../../stemjs/ui/Constants";
 import {RowList} from "../../../stemjs/ui/RowList";
@@ -18,6 +18,7 @@ import {Questionnaire, QuestionnaireQuestion, type QuestionnaireInstance, type Q
 import {PieChartSVG} from "./charts/PieChart";
 import {QuestionPage, QuestionnaireStyle} from "./QuestionnairePanel";
 import {type StoreId} from "../../../stemjs/state/State";
+import {registerStyle} from "stemjs/ui/Style";
 
 
 // A real option, or the "Other" stand-in the panel appends when the question allows one

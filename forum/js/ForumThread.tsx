@@ -7,7 +7,6 @@ import {Input} from "../../../stemjs/ui/input/Input";
 import {Link} from "../../../stemjs/ui/primitives/Link";
 import {Router} from "../../../stemjs/ui/Router";
 import {TimePassedSpan} from "../../../stemjs/ui/misc/TimePassedSpan";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
 import {Level, Size} from "../../../stemjs/ui/Constants";
 import {Ajax} from "../../../stemjs/base/Ajax";
 import {NOOP_FUNCTION} from "../../../stemjs/base/Utils";
@@ -24,6 +23,7 @@ import {type ForumThread as ForumThreadStoreObject} from "./state/ForumStore";
 import {ErrorHandlers} from "../../webapp/js/ErrorHandlers";
 import {ForumThreadPanelStyle, ForumButtonStyle} from "./ForumStyle";
 import {ForumButton} from "./ForumButton";
+import {registerStyle} from "stemjs/ui/Style";
 
 let forumThreadPanelStyle = ForumThreadPanelStyle.getInstance();
 ForumButtonStyle.getInstance(); // To ensure css importance order

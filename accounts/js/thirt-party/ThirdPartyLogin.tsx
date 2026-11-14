@@ -1,12 +1,12 @@
 import {GoogleManager} from "./GoogleManager";
 import {FacebookManager} from "./FacebookManager";
-import {registerStyle} from "../../../../stemjs/ui/style/Theme";
 import {LoginStyle} from "../LoginStyle";
 import {UI, type ElementOptions, type NodeAttributes} from "../../../../stemjs/ui/UIBase";
 import {FAIcon} from "../../../../stemjs/ui/FontAwesome";
 import {MakeIcon} from "../../../../stemjs/ui/SimpleElements";
 import {type LoginWidget} from "../Login";
 import {type SocialApp} from "../../../socialaccount/js/state/SocialAppStore";
+import {registerStyle} from "stemjs/ui/Style";
 
 // An embedder adds its own entries to the map below, and every read of it is by name
 export interface LoginManagerInstance {

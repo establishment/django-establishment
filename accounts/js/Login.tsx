@@ -1,5 +1,5 @@
 import {UI, type UIChild, type UIElement, type NodeAttributes} from "../../../stemjs/ui/UIBase";
-import {registerStyle, Theme} from "../../../stemjs/ui/style/Theme";
+import {Theme} from "../../../stemjs/ui/style/Theme";
 import {ensure} from "../../../stemjs/base/Require";
 import {Ajax} from "../../../stemjs/base/Ajax";
 import {type StoreId} from "../../../stemjs/state/State";
@@ -14,6 +14,7 @@ import {Country} from "../../localization/js/state/CountryStore";
 import {SocialApp} from "../../socialaccount/js/state/SocialAppStore";
 import {LoginStyle} from "./LoginStyle";
 import {ThirdPartyLogin} from "./thirt-party/ThirdPartyLogin";
+import {registerStyle} from "stemjs/ui/Style";
 
 const ERROR_TIMEOUT = 6 * 1000;
 

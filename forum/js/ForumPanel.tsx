@@ -1,7 +1,6 @@
 import {UI, type ElementOptions, type NodeAttributes} from "../../../stemjs/ui/UIBase";
 import {Link} from "../../../stemjs/ui/primitives/Link";
 import {Route} from "../../../stemjs/ui/Router";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
 import {TimePassedSpan} from "../../../stemjs/ui/misc/TimePassedSpan";
 import {Ajax} from "../../../stemjs/base/Ajax";
 import {type StoreId} from "../../../stemjs/state/State";
@@ -14,6 +13,7 @@ import {Forum, ForumThread} from "./state/ForumStore";
 import {ForumThreadPanel, CreateForumThreadButton} from "./ForumThread";
 import {ForumThreadHeaderStyle, ForumThreadPreviewStyle, ForumThreadBubbleStyle, ForumPanelStyle} from "./ForumStyle";
 import {autoredraw} from "../../../stemjs/decorators/AutoRedraw";
+import {registerStyle} from "stemjs/ui/Style";
 
 
 @registerStyle(ForumThreadHeaderStyle)

@@ -1,6 +1,5 @@
 import {UI, type ElementOptions, type ExtendedOptions, type UIElement, type NodeAttributes} from "../../../stemjs/ui/UIBase";
-import {registerStyle} from "../../../stemjs/ui/style/Theme";
-import {type StyleRuleObject} from "../../../stemjs/ui/Style";
+import {registerStyle, type StyleRuleObject} from "../../../stemjs/ui/Style";
 import {type Dispatchable, type RemoveHandle} from "../../../stemjs/base/Dispatcher";
 import {Orientation, type OrientationType, VoteStatus, type VoteStatusType} from "../../../stemjs/ui/Constants";
 
