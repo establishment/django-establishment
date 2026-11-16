@@ -18,7 +18,7 @@ import {Questionnaire, QuestionnaireQuestion, type QuestionnaireInstance, type Q
 import {PieChartSVG} from "./charts/PieChart";
 import {QuestionPage, QuestionnaireStyle} from "./QuestionnairePanel";
 import {type StoreId} from "../../../stemjs/state/State";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 
 // A real option, or the "Other" stand-in the panel appends when the question allows one

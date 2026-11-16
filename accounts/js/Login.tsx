@@ -14,7 +14,7 @@ import {Country} from "../../localization/js/state/CountryStore";
 import {SocialApp} from "../../socialaccount/js/state/SocialAppStore";
 import {LoginStyle} from "./LoginStyle";
 import {ThirdPartyLogin} from "./thirt-party/ThirdPartyLogin";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 const ERROR_TIMEOUT = 6 * 1000;
 

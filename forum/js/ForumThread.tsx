@@ -23,7 +23,7 @@ import {type ForumThread as ForumThreadStoreObject} from "./state/ForumStore";
 import {ErrorHandlers} from "../../webapp/js/ErrorHandlers";
 import {ForumThreadPanelStyle, ForumButtonStyle} from "./ForumStyle";
 import {ForumButton} from "./ForumButton";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 let forumThreadPanelStyle = ForumThreadPanelStyle.getInstance();
 ForumButtonStyle.getInstance(); // To ensure css importance order

@@ -13,7 +13,7 @@ import {Forum, ForumThread} from "./state/ForumStore";
 import {ForumThreadPanel, CreateForumThreadButton} from "./ForumThread";
 import {ForumThreadHeaderStyle, ForumThreadPreviewStyle, ForumThreadBubbleStyle, ForumPanelStyle} from "./ForumStyle";
 import {autoredraw} from "../../../stemjs/decorators/AutoRedraw";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 
 @registerStyle(ForumThreadHeaderStyle)

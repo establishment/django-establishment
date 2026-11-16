@@ -23,7 +23,7 @@ import {ChatMarkupRenderer} from "./ChatMarkupRenderer";
 import {CommentVotingWidgetWithThumbs} from "./VotingWidget";
 import {LoginModal} from "../../accounts/js/LoginModal";
 import {ChatStyle} from "./ChatStyle";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 ButtonStyle.getInstance().ensureFirstUpdate();
 InputStyle.getInstance().ensureFirstUpdate();

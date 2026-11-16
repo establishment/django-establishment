@@ -16,7 +16,7 @@ import {PrivateChat} from "./state/ChatStore";
 import {type MessageInstance} from "./state/MessageThreadStore";
 import {UserHandle} from "../../../csaaccounts/js/UserHandle";
 import {type StoreId} from "../../../stemjs/state/State";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 
 const formatMiniMessageLastTime = (timeStamp: StemDate) => {

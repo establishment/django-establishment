@@ -8,7 +8,7 @@ import {ArticleSwitcher} from "../../content/js/ArticleRenderer";
 import {DocumentationEntry} from "./state/DocumentationStore";
 import {SimpleDocumentationNavElement} from "./DocumentationNavElement";
 import {DocumentationStyle} from "./DocumentationStyle";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 export interface DocumentationPanelOptions {
     documentationEntryId?: StoreId;

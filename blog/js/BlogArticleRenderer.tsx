@@ -2,7 +2,7 @@ import {UI, type ElementOptions, type UIChild, type NodeAttributes} from "../../
 import {MarkupClassMap} from "../../../stemjs/markup/MarkupRenderer";
 import {ArticleRenderer} from "../../content/js/ArticleRenderer";
 import {BlogArticleRendererStyle} from "./BlogStyle";
-import {registerStyle} from "stemjs/ui/Style";
+import {registerStyle} from "../../../stemjs/ui/Style";
 
 // TODO move this to the regular markup class
 @registerStyle(BlogArticleRendererStyle)
