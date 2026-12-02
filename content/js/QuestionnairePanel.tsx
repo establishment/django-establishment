@@ -1,6 +1,6 @@
 import {UI, type ElementOptions, type ExtendedOptions, type UIElement, type NodeAttributes} from "../../../stemjs/ui/UIBase";
 import {Ajax} from "../../../stemjs/base/Ajax";
-import {CallThrottler} from "../../../stemjs/base/CallModifier";
+import {RateLimiter} from "../../../stemjs/base/RateLimiter";
 import {MarkupRenderer} from "../../../stemjs/markup/MarkupRenderer";
 import {Switcher} from "../../../stemjs/ui/Switcher";
 import {Level} from "../../../stemjs/ui/Constants";
@@ -95,7 +95,10 @@ export interface QuestionPageOptions {
 @registerStyle(QuestionnaireStyle)
 export class QuestionPage extends UI.Element {
     declare options: ElementOptions<QuestionPageOptions>;
-    declare ajaxThrottler: CallThrottler;
+    readonly sendResponseThrottled = new RateLimiter(
+        () => Ajax.postJSON("/questionnaire_answer/", this.getResponseData()).then(() => this.options.panel.dispatch("updateFooter", false)),
+        {throttle: 3000, debounce: 500},
+    );
     // A RadioInput for a single-choice question, a RawCheckboxInput for multiple
     declare otherChoice: RadioInput | RawCheckboxInput;
     // One input per answer option, keyed by the option it answers for
@@ -221,13 +224,7 @@ export class QuestionPage extends UI.Element {
     }
 
     sendResponse() {
-        this.ajaxThrottler = this.ajaxThrottler || new CallThrottler({throttle: 3000, debounce: 500});
-        this.ajaxThrottler.wrap(
-            () => Ajax.postJSON("/questionnaire_answer/", this.getResponseData()).then(
-                      () => this.options.panel.dispatch("updateFooter", false)
-                  )
-        )();
-
+        this.sendResponseThrottled.schedule();
     }
 
     onMount() {
