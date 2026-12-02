@@ -6,7 +6,6 @@ import {MarkupRenderer, MarkupClassMap} from "../../../stemjs/markup/MarkupRende
 import {Language} from "../../localization/js/state/LanguageStore";
 import {Article} from "./state/Article";
 import {type StoreId} from "../../../stemjs/state/State";
-import {ensure} from "../../../stemjs/base/Require";
 
 
 export interface ArticleRendererOptions {
@@ -66,11 +65,10 @@ class ArticleRenderer extends MarkupRenderer {
             return;
         }
 
-        const depPaths = dependencies.map(dep => `/static/js/${dep}.js`);
-
-        ensure(depPaths, (...args: unknown[]) => {
-            const reqDep = dependencies.map(dep => require(dep));
-            this.registerDependencies(reqDep);
+        // A widget's script, versioned as the page's own are (csabase/js/rolldown.config.js)
+        const widgets = dependencies.map(dep => import(`/static/js/${dep}.js?v=${JS_VERSION}`));
+        Promise.all(widgets).then(modules => {
+            this.registerDependencies(modules);
             super.redraw();
         });
     }

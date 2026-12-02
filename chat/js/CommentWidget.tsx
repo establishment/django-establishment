@@ -11,7 +11,7 @@ import {MarkupRenderer} from "../../../stemjs/markup/MarkupRenderer";
 
 import {GroupChat} from "./state/ChatStore";
 import {type MessageInstance} from "./state/MessageThreadStore";
-import {ChatMessageScrollSection, ChatWidget, EditableMessage} from "ChatWidget";
+import {ChatMessageScrollSection, ChatWidget, EditableMessage} from "./ChatWidget";
 import {UserHandle} from "../../../csaaccounts/js/UserHandle";
 import {LoginModal} from "../../accounts/js/LoginModal";
 import {CommentVotingWidgetWithThumbs} from "./VotingWidget";

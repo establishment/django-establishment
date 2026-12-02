@@ -5,8 +5,8 @@ import {Level, Size} from "../../../stemjs/ui/Constants";
 import {Ajax} from "../../../stemjs/base/Ajax";
 
 import {UserGroup, UserGroupMember} from "./state/UserGroup";
-import {UserHandle} from "UserHandle";
-import {UserInputField} from "UsersAutocompletion";
+import {UserHandle} from "./UserHandle";
+import {UserInputField} from "./UsersAutocompletion";
 
 
 export interface UserGroupMemberUIOptions {
